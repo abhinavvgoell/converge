@@ -1,0 +1,72 @@
+[
+  {
+    "slug": "initials",
+    "title": "Badge initials",
+    "brief": "Build a name badge helper. A person enters a full name, then clicks Make badge to see uppercase initials. Split on whitespace, ignore extra spaces, take the first letter of every word and join without punctuation.",
+    "field": "name",
+    "label": "Full name",
+    "button": "Make badge",
+    "route": "/initials",
+    "result": "initials",
+    "type": "string",
+    "invalid": "whitespace-only name",
+    "examples": [
+      [
+        "  kiri   da Silva  ",
+        "KDS"
+      ],
+      [
+        "aurora",
+        "A"
+      ]
+    ],
+    "invalid_input": "    ",
+    "browser": [
+      [
+        "Quinn Lee",
+        "QL"
+      ],
+      [
+        "mira o connor",
+        "MOC"
+      ]
+    ]
+  },
+  {
+    "slug": "cartons",
+    "title": "Carton planner",
+    "brief": "Build a shipping desk tool. A person enters the positive whole number of bottles to ship and clicks Pack to see the minimum whole number of cartons needed. Each carton holds six bottles. Round up for a partially filled carton.",
+    "field": "bottles",
+    "label": "Bottles",
+    "button": "Pack",
+    "route": "/pack",
+    "result": "cartons",
+    "type": "integer",
+    "invalid": "zero or negative bottle count",
+    "examples": [
+      [
+        12,
+        2
+      ],
+      [
+        13,
+        3
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "invalid_input": 0,
+    "browser": [
+      [
+        "41",
+        "7"
+      ],
+      [
+        "54",
+        "9"
+      ]
+    ]
+  }
+]

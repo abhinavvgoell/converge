@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Task list</title>
+<style>
+body {font: 17px system-ui; max-width: 36rem; margin: 10vh auto; padding: 1rem; color: #162f30; background: #f7faf8}
+form, li {display:flex; gap:.8rem; align-items:center}
+input,button {font:inherit; padding:.6rem; border-radius:.4rem; border:1px solid #9fb8af}
+input[type=text],label {flex:1; min-width:0; overflow-wrap:anywhere}
+button {background:#14564b; color:white; cursor:pointer}
+ul {padding:0}
+li {padding:.9rem 0; border-bottom:1px solid #d3dfdc}
+li button {background:transparent; color:#843b29; border:0}
+label:has(:checked) {color:#607571; text-decoration:line-through}
+</style>
+<main>
+<h1>Tasks</h1>
+<form><input type="text" aria-label="Task title" placeholder="What needs doing?" required maxlength="120"><button>Add</button></form>
+<p role="alert"></p>
+<ul></ul>
+</main>
+<script>
+const list = document.querySelector('ul');
+const form = document.querySelector('form');
+const field = form.querySelector('input');
+const error = document.querySelector('[role=alert]');
+async function request(path, method='GET', data) {
+  const response = await fetch(path, {method, headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)});
+  if (!response.ok) throw Error('Request failed (' + response.status + '). Please retry.');
+  return response;
+}
+function row(item) {
+  const li = document.createElement('li');
+  const label = document.createElement('label');
+  const check = document.createElement('input');
+  check.type = 'checkbox';
+  check.checked = item.done;
+  check.onchange = () => refresh(() => request('/items/'+item.id, 'PUT', {title:item.title, done:check.checked}));
+  label.append(check, ' ', item.title);
+  const remove = document.createElement('button');
+  remove.textContent = 'Delete';
+  remove.onclick = () => refresh(() => request('/items/'+item.id, 'DELETE'));
+  li.append(label, remove);
+  return li;
+}
+async function refresh(change) {
+  error.textContent = '';
+  form.inert = list.inert = true;
+  try {
+    if (change) await change();
+    const items = await (await request('/items')).json();
+    list.replaceChildren(...items.map(row));
+  } catch (err) {
+    error.textContent = err.message;
+  } finally {
+    form.inert = list.inert = false;
+  }
+}
+form.onsubmit = event => {
+  event.preventDefault();
+  if (field.value.trim()) refresh(async () => {
+    await request('/items','POST',{title:field.value.trim()});
+    form.reset();
+  });
+};
+refresh();
+</script>
+</html>

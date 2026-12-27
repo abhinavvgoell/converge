@@ -1,0 +1,76 @@
+[
+  {
+    "slug": "duration",
+    "title": "Podcast timecode",
+    "brief": "Build a podcast timecode helper. A producer enters a positive integer number of seconds and clicks Format to see total minutes followed by a colon and a two-digit seconds remainder. Keep total minutes unpadded and do not wrap the minutes at an hour.",
+    "field": "seconds",
+    "label": "Seconds",
+    "button": "Format",
+    "route": "/format",
+    "result": "timecode",
+    "type": "integer",
+    "invalid": "zero or negative duration",
+    "examples": [
+      [
+        7,
+        "0:07"
+      ],
+      [
+        120,
+        "2:00"
+      ],
+      [
+        3669,
+        "61:09"
+      ]
+    ],
+    "invalid_input": -2,
+    "browser": [
+      [
+        "185",
+        "3:05"
+      ],
+      [
+        "4902",
+        "81:42"
+      ]
+    ]
+  },
+  {
+    "slug": "shelf",
+    "title": "Library shelf labels",
+    "brief": "Build a library shelf label maker. A librarian enters a shelf code made of letters and digits and clicks Print label. Show the entire code in uppercase with a hyphen after every group of three characters, counting from the left. Never add a trailing hyphen. Preserve leading zeros.",
+    "field": "code",
+    "label": "Shelf code",
+    "button": "Print label",
+    "route": "/label",
+    "result": "label",
+    "type": "string",
+    "invalid": "code containing a space",
+    "examples": [
+      [
+        "ab0",
+        "AB0"
+      ],
+      [
+        "00bQx7",
+        "00B-QX7"
+      ],
+      [
+        "lmnOpqt",
+        "LMN-OPQ-T"
+      ]
+    ],
+    "invalid_input": "a2 b",
+    "browser": [
+      [
+        "a17xy",
+        "A17-XY"
+      ],
+      [
+        "006cat9k",
+        "006-CAT-9K"
+      ]
+    ]
+  }
+]

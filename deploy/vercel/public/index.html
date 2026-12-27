@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Converge</title
+  ><link rel="icon" href="/ui/mark.svg" /><style>
+    body {
+      margin: 0;
+      background: #f5f4ee;
+    }
+  </style>
+  <body>
+    <div id="cvmetal">
+      <style>
+        #cvmetal {
+          container-type: inline-size;
+          background: #f5f4ee;
+          color: #20221f;
+          font:
+            15px/1.5 Arial,
+            sans-serif;
+          --ink: #20221f;
+          --line: #cecec5;
+          --hot: #ed4a0a;
+          color-scheme: light;
+        }
+        #cvmetal * {
+          box-sizing: border-box;
+        }
+        #cvmetal :is(header, footer, .controls, .brand, nav) {
+          display: flex;
+          align-items: center;
+          gap: 18px;
+          flex-wrap: wrap;
+        }
+        #cvmetal :is(header, footer) {
+          justify-content: space-between;
+          margin: 0 5%;
+          padding: 20px 0;
+        }
+        #cvmetal header {
+          border-bottom: 1px solid var(--line);
+        }
+        #cvmetal a {
+          color: inherit;
+          text-decoration: none;
+          display: inline-block;
+          font-weight: 600;
+        }
+        #cvmetal a:hover {
+          text-decoration: underline;
+        }
+        #cvmetal .brand {
+          font-size: 24px;
+          font-weight: 700;
+          letter-spacing: -1.3px;
+          gap: 7px;
+        }
+        #cvmetal .brand:before {
+          content: "";
+          width: 22px;
+          height: 22px;
+          border: 7px solid var(--ink);
+          border-right-color: transparent;
+          border-radius: 50%;
+          box-shadow: inset 4px 0 var(--hot);
+        }
+        #cvmetal button {
+          border: 0;
+          background: transparent;
+          color: inherit;
+          font: inherit;
+          cursor: pointer;
+          padding: 8px 0;
+          border-radius: 0;
+        }
+        #cvmetal button:hover {
+          text-decoration: underline;
+          text-underline-offset: 5px;
+        }
+        #cvmetal button:focus-visible {
+          outline: 3px solid #be450c;
+          outline-offset: 3px;
+        }
+        #cvmetal nav,
+        #cvmetal footer,
+        #cvmetal .controls {
+          font-size: 13px;
+        }
+        #cvmetal .primary {
+          background: var(--ink);
+          color: white;
+          padding: 13px 20px;
+          border-radius: 3px;
+        }
+        #cvmetal .primary:hover {
+          background: #41443d;
+          text-decoration: none;
+        }
+        #cvmetal .hero {
+          display: grid;
+          grid-template-columns: 39% 61%;
+          align-items: center;
+          padding: 2% 0 2% 5%;
+        }
+        #cvmetal h1,
+        #cvmetal h2,
+        #cvmetal h3 {
+          font-family: Arial, sans-serif;
+          font-weight: 500;
+          line-height: 1.02;
+          letter-spacing: -0.056em;
+          margin: 0;
+        }
+        #cvmetal h1 {
+          font-size: clamp(38px, 6.3cqw, 96px);
+          font-weight: 600;
+          line-height: 0.99;
+        }
+        #cvmetal h2 {
+          font-size: clamp(32px, 4.5cqw, 75px);
+        }
+        #cvmetal h3 {
+          font-size: clamp(22px, 2.6cqw, 44px);
+          letter-spacing: -0.035em;
+        }
+        #cvmetal p {
+          color: #50534e;
+          max-width: 42ch;
+          margin: 18px 0 25px;
+          font-size: clamp(15px, 1.7cqw, 22px);
+        }
+        #cvmetal canvas {
+          width: 100%;
+          aspect-ratio: 1.12;
+          display: block;
+          touch-action: pan-y;
+          cursor: grab;
+        }
+        #cvmetal .controls {
+          margin: 0 5%;
+          padding: 12px 0;
+          border-top: 1px solid var(--line);
+        }
+        #cvmetal input {
+          accent-color: #cd4009;
+          min-width: 80px;
+          width: 18%;
+          flex: auto;
+        }
+        #cvmetal .dark {
+          background: #20231f;
+          color: #faf9f3;
+          padding: 6% 5%;
+          display: grid;
+          grid-template-columns: 45% 55%;
+          align-items: center;
+        }
+        #cvmetal .dark p {
+          color: #c6c8bf;
+        }
+        #cvmetal .steps button {
+          display: block;
+          width: 100%;
+          text-align: left;
+          border-top: 1px solid #52554e;
+          padding: 16px 0;
+          font-size: clamp(18px, 2.2cqw, 33px);
+          letter-spacing: -0.035em;
+          color: #c6c8bf;
+        }
+        #cvmetal .steps button[aria-pressed="true"] {
+          color: #ff7943;
+        }
+        #cvmetal .steps button[aria-pressed="true"]:before {
+          content: "→ ";
+          margin-right: 6px;
+        }
+        #cvmetal .sheet {
+          padding: 6% 5%;
+          display: grid;
+          grid-template-columns: 45% 55%;
+          gap: 0;
+        }
+        #cvmetal details {
+          padding: 17px 0;
+          border-top: 1px solid var(--line);
+        }
+        #cvmetal summary {
+          cursor: pointer;
+          font-size: 18px;
+          letter-spacing: -0.4px;
+        }
+        #cvmetal .install {
+          margin: 0 5%;
+          padding: 5% 0;
+          border-block: 1px solid var(--line);
+        }
+        #cvmetal pre {
+          font:
+            13px/1.7 Consolas,
+            monospace;
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+          background: #e8e8df;
+          padding: 20px;
+          color: #242621;
+        }
+        #cvmetal video {
+          display: block;
+          width: 100%;
+          margin: 26px 0;
+        }
+        @container (max-width:690px) {
+          #cvmetal .hero,
+          #cvmetal .sheet,
+          #cvmetal .dark {
+            grid-template-columns: 100%;
+            padding: 32px 5%;
+            gap: 22px;
+          }
+          #cvmetal h1 {
+            font-size: 11cqw;
+          }
+          #cvmetal .hero {
+            gap: 0;
+          }
+          #cvmetal nav {
+            gap: 12px;
+            width: 100%;
+            justify-content: space-between;
+          }
+          #cvmetal .controls {
+            gap: 10px;
+          }
+          #cvmetal .controls span {
+            width: 100%;
+          }
+          #cvmetal header {
+            gap: 8px;
+          }
+          #cvmetal canvas {
+            max-width: 460px;
+            justify-self: center;
+          }
+        }
+        #cvmetal .track {
+          height: 265svh;
+          min-height: 1200px;
+        }
+        #cvmetal .stage {
+          position: sticky;
+          top: 0;
+          height: 100svh;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+        }
+        #cvmetal header {
+          width: 90%;
+          position: absolute;
+          top: 0;
+        }
+        #cvmetal .hero {
+          padding-block: 0;
+          margin-top: 30px;
+        }
+        #cvmetal canvas {
+          cursor: default;
+          max-height: 72svh;
+          object-fit: contain;
+        }
+        #cvmetal .controls {
+          position: absolute;
+          bottom: 0;
+          width: 90%;
+          align-items: center;
+        }
+        #cvmetal .rail {
+          height: 2px;
+          background: #d5d4cb;
+          flex: 1;
+        }
+        #cvmetal .progress {
+          height: 100%;
+          background: #da490c;
+        }
+        @media (max-width: 690px) {
+          #cvmetal header {
+            padding: 8px 0;
+          }
+          #cvmetal .hero {
+            margin-top: 62px;
+            gap: 0;
+          }
+          #cvmetal h1 {
+            font-size: min(10cqw, 5svh);
+          }
+          #cvmetal p {
+            margin: 12px 0;
+          }
+          #cvmetal canvas {
+            max-height: 40svh;
+          }
+          #cvmetal .controls span {
+            width: auto;
+          }
+          #cvmetal .hero .primary {
+            display: none;
+          }
+        }
+        @media (max-height: 660px) {
+          #cvmetal header {
+            position: static;
+            padding: 5px 0;
+          }
+          #cvmetal .hero {
+            margin-top: 0;
+          }
+          #cvmetal .hero p {
+            font-size: 14px;
+            margin: 8px 0;
+          }
+          #cvmetal .controls {
+            position: static;
+          }
+          #cvmetal canvas {
+            max-height: 53svh;
+          }
+        }
+        @media (max-height: 660px) and (max-width: 690px) {
+          #cvmetal .hero p {
+            display: none;
+          }
+          #cvmetal .hero h1 {
+            font-size: 24px;
+          }
+          #cvmetal .hero br {
+            display: none;
+          }
+          #cvmetal .hero br:after {
+            content: " ";
+          }
+          #cvmetal canvas {
+            max-height: 44svh;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          #cvmetal .track {
+            height: auto;
+            min-height: 0;
+          }
+          #cvmetal .stage {
+            height: auto;
+            position: static;
+          }
+          #cvmetal header {
+            position: static;
+          }
+          #cvmetal .controls {
+            display: none;
+          }
+        }
+      </style>
+      <div class="track">
+        <div class="stage">
+          <header>
+            <div class="brand">Converge</div>
+            <nav>
+              <button data-go=".dark">How it works</button
+              ><button data-go=".sheet">Projects</button
+              ><a href="/workspace">Open workspace ↗</a>
+            </nav>
+          </header>
+          <div class="hero">
+            <div>
+              <h1>
+                Build apart. <br />Ship as one<span style="color: #e84607"
+                  >.</span
+                >
+              </h1>
+              <p>
+                Two coding agents work in parallel. Converge merges their
+                changes, tests the app in Docker and sends failures back to the
+                agent responsible.
+              </p>
+              <a class="primary" href="/workspace">Open workspace ↗</a>
+            </div>
+            <canvas
+              width="1280"
+              height="1144"
+              aria-label="Exploded mechanical C with brushed aluminum faceplate, orange core, graphite housing and socket screws"
+            ></canvas>
+          </div>
+          <div class="controls">
+            <span>Scroll to assemble ↓</span>
+            <div class="rail"><div class="progress"></div></div>
+            <span class="phase"></span>
+          </div>
+        </div>
+      </div>
+      <div class="dark">
+        <div>
+          <h2>Inside a build</h2>
+          <p>Follow an Expense Tracker build through a sample repair.</p>
+          <div class="steps">
+            <button>Split the work</button><button>Test the merge</button
+            ><button>Repair and export</button>
+          </div>
+        </div>
+        <div>
+          <svg
+            viewBox="0 0 400 175"
+            width="100%"
+            aria-label="Two paths merge at a test gate. A repair path returns to the summary worker."
+          >
+            <g fill="none" stroke="#777c71" stroke-width="2">
+              <path
+                class="branch"
+                d="M15 82H42C70 82 56 35 92 35H179C215 35 198 82 236 82M42 82C70 82 56 129 92 129H179C215 129 198 82 236 82"
+              />
+              <path class="exit" d="M236 82H374" />
+              <path class="fix" d="M276 82V16H135V29l-5-6m5 6 5-6" />
+            </g>
+            <g fill="#fafaf2" font-family="Arial" font-size="13">
+              <text x="95" y="56">Summary</text>
+              <text x="95" y="151">Search</text>
+              <text x="254" y="108">Tests</text>
+              <text x="354" y="108">ZIP</text>
+            </g>
+            <g fill="#f9f8ee">
+              <circle cx="15" cy="82" r="5" />
+              <circle cx="135" cy="35" r="5" />
+              <circle cx="135" cy="129" r="5" />
+              <path d="M276 71l11 11-11 11-11-11Z" />
+              <circle cx="374" cy="82" r="5" />
+            </g>
+          </svg>
+          <div class="readout" aria-live="polite"></div>
+        </div>
+      </div>
+      <div style="padding: 4% 5% 0">
+        <h2 id="demo">Watch a failed check get fixed.</h2><p>In this recorded demo, a test catches a deliberately incorrect expense total. The backend worker fixes the calculation and reruns the checks.</p>
+        <video controls muted preload="metadata" src="/demo.mp4"></video>
+      </div>
+      <div class="sheet">
+        <h2>Three starter<br />projects.</h2>
+        <div>
+          <details open>
+            <summary>Expense Tracker</summary>
+            <p>
+              Add expenses, search the list and check the total after an edit.
+            </p>
+            <a href="/expense.png">View screenshot →</a>
+          </details>
+          <details>
+            <summary>Inventory Tracker</summary>
+            <p>Track stock levels and find items that need replenishing.</p>
+            <a href="/inventory.png">View screenshot →</a>
+          </details>
+          <details>
+            <summary>Todo</summary>
+            <p>
+              Search tasks and check how many remain open as you complete them.
+            </p>
+            <a href="/todo.png">View screenshot →</a>
+          </details>
+        </div>
+      </div>
+      <div class="install">
+        <h2>Build in your browser.</h2>
+        <p>
+          Each browser gets a private workspace. Try a starter for free or connect a hosted model with your own key. Save your ZIP before leaving. Cloud capacity is limited.
+        </p>
+
+      </div>
+      <footer>
+        <a href="/workspace">Open workspace ↗</a
+        ><button data-go="header">Back to top ↑</button>
+      </footer>
+    </div>
+    <script>
+      (() => {
+        const root = document.getElementById("cvmetal"),
+          q = (s) => root.querySelector(s),
+          all = (s) => [...root.querySelectorAll(s)],
+          canvas = q("canvas"),
+          c = canvas.getContext("2d"),
+          pi = Math.PI,
+          cos = Math.cos,
+          sin = Math.sin;
+        all("[data-go]").forEach(
+          (b) =>
+            (b.onclick = () =>
+              q(b.dataset.go).scrollIntoView({ block: "start" })),
+        );
+        const notes = [
+          [
+            "One file per agent",
+            "One worker implements the expense total. The other handles search. Each works in an isolated Git worktree.",
+          ],
+          [
+            "A check catches a bad total",
+            "The fixture returns −1 cent for an empty list. The summary check expects zero and blocks export.",
+          ],
+          [
+            "Only the summary goes back",
+            "The summary worker corrects its expression. Converge repeats the checks before releasing the source ZIP.",
+          ],
+        ];
+        function step(i) {
+          all(".steps button").forEach((b, j) =>
+            b.setAttribute("aria-pressed", i === j),
+          );
+          q(".readout").innerHTML =
+            "<h3>" + notes[i][0] + "</h3><p>" + notes[i][1] + "</p>";
+          [".branch", ".fix", ".exit"].forEach((s, j) =>
+            q(s).setAttribute("stroke", i === j ? "#ff7339" : "#777c71"),
+          );
+        }
+        all(".steps button").forEach((b, i) => (b.onclick = () => step(i)));
+        step(0);
+        const grain = document.createElement("canvas");
+        grain.width = grain.height = 840;
+        const g = grain.getContext("2d");
+        g.translate(420, 420);
+        let seed = 71;
+        function rnd() {
+          seed = (seed * 16807) % 2147483647;
+          return seed / 2147483647;
+        }
+        for (let i = 0; i < 12500; i++) {
+          g.strokeStyle = rnd() > 0.5 ? "#ffffff12" : "#1215120d";
+          g.beginPath();
+          let a = rnd() * 7;
+          g.arc(0, 0, 184 + rnd() * 230, a, a + rnd() * 0.42);
+          g.stroke();
+        }
+        const clamp = (x) => Math.min(1, Math.max(0, x)),
+          ease = (x) => {
+            x = clamp(x);
+            return x * x * x * (10 + x * (-15 + 6 * x));
+          };
+        function grad(x, y, X, Y, colors) {
+          let f = c.createLinearGradient(x, y, X, Y);
+          colors.forEach((v, i) => f.addColorStop(i / (colors.length - 1), v));
+          return f;
+        }
+        function circle(x, y, r, color) {
+          c.fillStyle = color;
+          c.beginPath();
+          c.arc(x, y, r, 0, 2 * pi);
+          c.fill();
+        }
+        const steel = [
+            "#555853",
+            "#fafafa",
+            "#91938f",
+            "#d7d8d5",
+            "#70726f",
+            "#f8f9f6",
+            "#555651",
+          ],
+          angles = [0.89, 1.96, pi, 2 * pi - 1.96, 2 * pi - 0.89];
+        function draw(t) {
+          const close = ease((t - 0.13) / 0.62),
+            lock = ease((t - 0.67) / 0.3),
+            a = 0.81 + 0.11 * sin(t * pi) - 0.32 * close,
+            p = 0.32 - 0.09 * close,
+            ca = cos(a),
+            sa = sin(a),
+            cp = cos(p),
+            sp = sin(p),
+            zscale = 1.81 + 0.35 * close;
+          c.setTransform(1, 0, 0, 1, 0, 0);
+          c.clearRect(0, 0, 1280, 1144);
+          c.setTransform(zscale, 0, 0, zscale, 640 + 38 * close, 546);
+          c.save();
+          c.translate(0, 207 + 25 * (1 - close));
+          c.scale(1, 0.126);
+          let sh = c.createRadialGradient(0, 0, 2, 0, 0, 295);
+          sh.addColorStop(0, "#241c1660");
+          sh.addColorStop(0.6, "#38302218");
+          sh.addColorStop(1, "#40302100");
+          circle(0, 0, 296, sh);
+          c.restore();
+          function plane(z) {
+            c.setTransform(
+              zscale * ca,
+              -zscale * sa * sp,
+              0,
+              zscale * cp,
+              640 + 38 * close + zscale * z * sa,
+              546 + zscale * z * ca * sp,
+            );
+          }
+          function ring(R, r, cut = 0.615) {
+            let path = new Path2D();
+            path.arc(0, 0, R, cut, 2 * pi - cut);
+            path.arc(0, 0, r, 2 * pi - cut, cut, true);
+            path.closePath();
+            return path;
+          }
+          function part(z, depth, R, r, m) {
+            plane(z);
+            let body = ring(R, r),
+              side = grad(
+                0,
+                -R,
+                0,
+                R,
+                m === 1
+                  ? [
+                      "#ffbc74",
+                      "#ff650b",
+                      "#a12b02",
+                      "#ff6716",
+                      "#9e2200",
+                      "#ee4600",
+                      "#812303",
+                    ]
+                  : m === 2
+                    ? [
+                        "#898b88",
+                        "#e1e2dd",
+                        "#50524f",
+                        "#b4b6af",
+                        "#696b68",
+                        "#d9dad4",
+                        "#424341",
+                      ]
+                    : [
+                        "#171918",
+                        "#585b55",
+                        "#131513",
+                        "#363934",
+                        "#101211",
+                        "#484944",
+                        "#171917",
+                      ],
+              );
+            c.fillStyle = side;
+            for (let j = 0; j < depth; j += 0.65) {
+              plane(z + j);
+              c.fill(body);
+            }
+            plane(z + depth);
+            c.fillStyle = grad(
+              -170,
+              -140,
+              165,
+              160,
+              m === 1 ? ["#ff853a", "#b92e00", "#ffb451"] : steel,
+            );
+            c.fill(body);
+            let face = ring(R - 2, r + 2, 0.628);
+            c.fillStyle = grad(
+              -180 + close * 65,
+              -185,
+              180,
+              170,
+              m === 2
+                ? [
+                    "#8e908d",
+                    "#e7e9e6",
+                    "#babcb9",
+                    "#fbfcf9",
+                    "#adb0ac",
+                    "#d8d8d4",
+                  ]
+                : m === 1
+                  ? ["#ff8d3c", "#f44800", "#cc3200", "#ff680f"]
+                  : ["#454845", "#202320", "#393c39", "#151714"],
+            );
+            c.fill(face);
+            c.save();
+            c.clip(face);
+            c.drawImage(grain, -210, -210, 420, 420);
+            c.restore();
+            if (m === 2) {
+              c.strokeStyle = "#4c504e8a";
+              c.lineWidth = 0.6;
+              c.stroke(ring(R - 7, r + 7, 0.66));
+              for (let i = 0; i <= 100; i++) {
+                let u = 1 + (i * (2 * pi - 2)) / 100;
+                c.beginPath();
+                c.moveTo(181 * cos(u), 181 * sin(u));
+                const d = i % 5 ? 178 : 174;
+                c.lineTo(d * cos(u), d * sin(u));
+                c.stroke();
+              }
+              c.save();
+              c.translate(-122, 0);
+              c.rotate(-pi / 2);
+              c.fillStyle = "#414440";
+              c.font = "bold 12px Arial";
+              c.textAlign = "center";
+              c.fillText("Converge", 0, 5);
+              c.restore();
+            }
+            for (const u of angles) {
+              let x = 148 * cos(u),
+                y = 148 * sin(u);
+              circle(
+                x,
+                y,
+                15,
+                grad(x - 9, y - 12, x + 8, y + 12, [
+                  "#252722",
+                  "#90918b",
+                  "#fff",
+                ]),
+              );
+              circle(x, y, 13, "#141512");
+              circle(x + 1, y + 1, 9, "#393936");
+            }
+          }
+          let rear = -61 - 146 * (1 - ease((t - 0.08) / 0.52)),
+            front = 19 + 132 * (1 - close);
+          part(rear, 39, 190, 104, 0);
+          for (let i = 0; i < 22; i++) {
+            let u = 1.06 + i * 0.198;
+            circle(172 * cos(u), 172 * sin(u), 3.5, "#080a08");
+          }
+          part(-20, 36, 184, 109, 1);
+          for (let i = 0; i < 36; i++) {
+            let u = 1.09 + i * 0.116;
+            c.save();
+            c.rotate(u);
+            c.fillStyle = "#922200";
+            c.fillRect(116, -1, 17, 2);
+            c.restore();
+          }
+          part(front, 39, 190, 104, 2);
+          for (const u of angles) {
+            let x = 148 * cos(u),
+              y = 148 * sin(u),
+              z = front + 39 + 64 * (1 - lock);
+            for (let j = Math.max(front + 39, z - 41); j < z; j += 0.75) {
+              plane(j);
+              circle(x, y, 7, Math.floor(j) % 3 ? "#3b3c39" : "#8c8f8c");
+            }
+            for (let j = 0; j < 6; j++) {
+              plane(z + j);
+              circle(x, y, 12, "#323531");
+            }
+            plane(z + 6);
+            circle(x, y, 12, grad(x - 9, y - 7, x + 8, y + 8, steel));
+            circle(
+              x,
+              y,
+              10.6,
+              grad(x - 9, y - 7, x + 8, y + 8, [
+                "#60645f",
+                "#242622",
+                "#474945",
+              ]),
+            );
+            c.beginPath();
+            for (let i = 0; i < 6; i++) {
+              let h = (i * pi) / 3 + lock * 5;
+              c.lineTo(x + 5.8 * cos(h), y + 5.8 * sin(h));
+            }
+            c.closePath();
+            c.fillStyle = "#10120f";
+            c.fill();
+            c.strokeStyle = "#969890";
+            c.lineWidth = 0.65;
+            c.stroke();
+          }
+        }
+        function gpu() {
+          const surface = document.createElement("canvas"),
+            gl = surface.getContext("webgl2", {
+              alpha: false,
+              antialias: false,
+              preserveDrawingBuffer: true,
+            });
+          if (!gl) return null;
+          const prog = gl.createProgram();
+          function compile(type, src) {
+            const shader = gl.createShader(type);
+            gl.shaderSource(shader, src);
+            gl.compileShader(shader);
+            if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
+              throw Error(gl.getShaderInfoLog(shader));
+            gl.attachShader(prog, shader);
+          }
+          compile(
+            gl.VERTEX_SHADER,
+            `#version 300 es
+void main(){gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,0.,1.);}`,
+          );
+          compile(
+            gl.FRAGMENT_SHADER,
+            `#version 300 es
+precision highp float;
+uniform float t;uniform vec2 size;
+out vec4 color;
+float rear,front,bolt,lock;
+mat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
+float hash(vec2 p){vec3 x=fract(p.xyx*.1031);x+=dot(x,x.yzx+33.33);return fract((x.x+x.y)*x.z);}
+float bevel(vec2 d,float b){d+=b;return length(max(d,0.))+min(max(d.x,d.y),0.)-b;}
+vec2 screw(vec2 p){
+p.y=abs(p.y);
+vec2 a=p-vec2(93.15,115.),b=p-vec2(-56.16,136.93),d=p+vec2(148.,0.);
+a=dot(a,a)<dot(b,b)?a:b;return dot(a,a)<dot(d,d)?a:d;}
+vec2 scene(vec3 p){
+float r=length(p.xy),cut=.578*p.x-.816*abs(p.y);
+vec2 s=screw(p.xy);float h=length(s);
+float f=max(max(abs(r-147.)-43.,cut),12.-h);
+float d=bevel(vec2(f,abs(p.z-rear)-20.),2.3);
+vec2 res=vec2(d,0.);
+float core=max(max(abs(r-147.)-40.,cut+2.),9.-h);
+d=bevel(vec2(core,abs(p.z)-18.),1.6);
+if(d<res.x)res=vec2(d,1.);
+d=bevel(vec2(max(max(abs(r-147.)-43.,cut),8.5-h),abs(p.z-front)-20.),2.5);
+d=max(d,-bevel(vec2(h-15.,front+9.-p.z),.9));
+if(d<res.x)res=vec2(d,2.);
+float z=p.z-bolt;
+float shaft=bevel(vec2(h-6.6,abs(z+31.)-31.),.7);
+float head=bevel(vec2(h-13.,abs(z-5.)-5.),1.3);
+vec2 q=abs(rot(lock*9.425)*s);
+float hex=max(dot(q,vec2(.866,.5)),q.y)-5.5;
+head=max(head,-max(hex,3.-z));
+d=min(shaft,head);
+if(d<res.x)res=vec2(d,3.);
+return res;}
+float D(vec3 p){return scene(p).x;}
+vec3 normal(vec3 p){vec2 e=vec2(.21,0.);return normalize(vec3(D(p+e.xyy)-D(p-e.xyy),D(p+e.yxy)-D(p-e.yxy),D(p+e.yyx)-D(p-e.yyx)));}
+float panel(float x,float w,float blur){return 1.-smoothstep(w,w+blur,abs(x));}
+vec3 studio(vec3 r){
+float a=r.x+.4*r.y+.25*r.z;
+vec3 l=vec3(.09,.097,.105)+vec3(.32)*smoothstep(-.4,.85,r.y);
+l+=vec3(1.5,1.46,1.38)*panel(a+.34,.14,.26);
+l+=vec3(.92,1.,1.08)*panel(r.y+.51,.08,.24);
+l+=vec3(1.7)*panel(r.x-.72,.04,.14);
+return l;}
+void main(){
+float k=smoothstep(.22,.84,t);
+lock=smoothstep(.68,.99,t);
+rear=-38.-145.*(1.-smoothstep(.0,.54,t));
+front=38.+126.*(1.-k);
+bolt=front+9.+68.*(1.-lock);
+float a=.835-.30*smoothstep(.04,1.,t),b=.32-.12*t;
+vec2 uv=(gl_FragCoord.xy-.5*size)/size.y*mix(580.,488.,t);
+uv.x-=mix(1.,25.,t);
+vec3 eye=vec3(-sin(a)*cos(b),sin(b),cos(a)*cos(b)),right=vec3(cos(a),0.,sin(a)),up=cross(eye,right);
+vec3 o=eye*470.+right*uv.x+up*uv.y,rd=-eye;
+vec3 bg=vec3(245.,244.,238.)/255.;
+vec2 ground=(uv-vec2(0.,-205.))/vec2(150.-48.*t,23.);
+bg*=1.-.24*exp(-dot(ground,ground))-.035*exp(-dot(ground*.85,ground*.85));
+float travel=0.;vec2 hit;vec3 p;
+for(int i=0;i<85;i++){p=o+travel*rd;hit=scene(p);if(hit.x<.12||travel>870.)break;travel+=hit.x*.92;}
+if(hit.x>.13||travel>870.){color=vec4(bg,1.);return;}
+vec3 n=normal(p),v=reflect(rd,n);
+float ao=1.;
+for(int j=1;j<=5;j++){float l=float(j*j)*2.;ao-=.155*max(0.,1.-D(p+n*l)/l);}
+vec3 key=normalize(vec3(-.54,.85,.6));
+float sh=1.,dist=1.;
+for(int i=0;i<13;i++){float ds=D(p+n*.65+key*dist);sh=min(sh,4.*ds/dist);dist+=clamp(ds,1.,31.);}
+float light=.32+.64*max(dot(n,key),0.)*mix(.28,1.,clamp(sh,0.,1.));
+float rad=length(p.xy),noise=hash(floor(p.xy*2.))-.5;
+float brush=hash(vec2(floor(rad*2.5),floor(atan(p.y,p.x)*5.)))-.5;
+vec3 env=studio(normalize(v+vec3(p.xy*.0025,0.)));
+vec3 rgb;
+if(hit.y<.5)rgb=vec3(.035,.039,.038)*light+.022*env;
+else if(hit.y<1.5)rgb=vec3(1.21,.109,.001)*light+.009*env;
+else if(hit.y<2.5){
+rgb=vec3(.35,.36,.355)*light+.195*env;
+float edge=abs(n.z);
+float etched=panel(rad-182.,.16,.45)+panel(rad-111.,.2,.45);
+float angle=abs(atan(p.y,p.x));
+if(rad>174.&&rad<180.&&angle>1.04&&angle<2.88&&fract(angle*23.)<.13)etched+=.7;
+rgb*=1.-.52*etched*edge;
+rgb*=1.+brush*.155*edge;
+}else{
+rgb=vec3(.061)*light+.15*env;
+if(p.z<bolt)rgb*=.56+.42*cos(2.5*p.z+atan(screw(p.xy).x,screw(p.xy).y));
+if(p.z<bolt+4.&&length(screw(p.xy))<6.)rgb*=.08;
+}
+rgb*=ao*ao*(1.+noise*.075);
+rgb+=pow(1.-clamp(dot(n,eye),0.,1.),4.)*.19*env*ao;
+color=vec4(pow(max(rgb,0.),vec3(.4545)),1.);
+}`,
+          );
+          gl.linkProgram(prog);
+          if (!gl.getProgramParameter(prog, gl.LINK_STATUS))
+            throw Error(gl.getProgramInfoLog(prog));
+          gl.useProgram(prog);
+          const time = gl.getUniformLocation(prog, "t"),
+            size = gl.getUniformLocation(prog, "size");
+          return (v, w) => {
+            if (surface.width !== w) {
+              surface.width = w;
+              surface.height = Math.round(w / 1.12);
+              gl.viewport(0, 0, w, surface.height);
+            }
+            gl.uniform1f(time, v);
+            gl.uniform2f(size, w, surface.height);
+            gl.drawArrays(gl.TRIANGLES, 0, 3);
+            c.setTransform(1, 0, 0, 1, 0, 0);
+            c.drawImage(surface, 0, 0, 1280, 1144);
+          };
+        }
+        let render;
+        try {
+          render = gpu();
+        } catch (e) {
+          console.warn(e);
+        }
+        const track = q(".track"),
+          stage = q(".stage"),
+          reduced = matchMedia("(prefers-reduced-motion: reduce)");
+        let pending = false,
+          prev = -1,
+          timer;
+        function update() {
+          pending = false;
+          const distance = track.offsetHeight - stage.offsetHeight;
+          const t = reduced.matches
+            ? 1
+            : clamp(-track.getBoundingClientRect().top / Math.max(1, distance));
+          if (t === prev) return;
+          prev = t;
+          q(".progress").style.width = 100 * t + "%";
+          q(".phase").textContent =
+            t < 0.28
+              ? "Align the housing"
+              : t < 0.68
+                ? "Fit the faceplate"
+                : t < 0.995
+                  ? "Seat the screws"
+                  : "Assembly complete";
+          clearTimeout(timer);
+          if (render) {
+            render(t, 600);
+            timer = setTimeout(() => render(t, 1280), 130);
+          } else draw(t);
+        }
+        function queue() {
+          if (!pending) {
+            pending = true;
+            requestAnimationFrame(update);
+          }
+        }
+        window.addEventListener("scroll", queue, { passive: true });
+        window.addEventListener("resize", queue);
+        reduced.addEventListener("change", queue);
+        update();
+      })();
+    </script>
+  </body>
+</html>

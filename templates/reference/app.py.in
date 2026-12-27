@@ -1,0 +1,66 @@
+"""Local single-user tracker. Store each validated record as JSON in SQLite."""
+import json
+import sqlite3
+from contextlib import closing
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException, Response
+from fastapi.responses import FileResponse
+from pydantic import BaseModel, ConfigDict, Field
+
+app = FastAPI()
+
+
+class Item(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True, strict=True)
+    ITEM_FIELDS
+
+
+def connect():
+    db = sqlite3.connect("records.sqlite")
+    db.execute("CREATE TABLE IF NOT EXISTS records (id INTEGER PRIMARY KEY, body TEXT NOT NULL)")
+    return db
+
+
+@app.get("/")
+def home():
+    return FileResponse(Path(__file__).with_name("index.html"))
+
+
+@app.get("/items")
+def items():
+    with closing(connect()) as db:
+        return [
+            {"id": key, **json.loads(body)}
+            for key, body in db.execute("SELECT id, body FROM records ORDER BY id")
+        ]
+
+
+@app.post("/items", status_code=201)
+def add(item: Item):
+    with closing(connect()) as db, db:
+        cursor = db.execute("INSERT INTO records(body) VALUES (?)", (item.model_dump_json(),))
+        return {"id": cursor.lastrowid, **item.model_dump()}
+
+
+@app.put("/items/{item_id}")
+def update(item_id: int, item: Item):
+    with closing(connect()) as db, db:
+        result = db.execute("UPDATE records SET body=? WHERE id=?", (item.model_dump_json(), item_id))
+        if not result.rowcount:
+            raise HTTPException(404, "Record missing")
+        return {"id": item_id, **item.model_dump()}
+
+
+@app.delete("/items/{item_id}", status_code=204)
+def delete(item_id: int):
+    with closing(connect()) as db, db:
+        if not db.execute("DELETE FROM records WHERE id=?", (item_id,)).rowcount:
+            raise HTTPException(404, "Record missing")
+    return Response(status_code=204)
+
+
+@app.get("/summary")
+def summary():
+    rows = items()
+    return {"total": SUMMARY_EXPRESSION}
