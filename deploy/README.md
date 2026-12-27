@@ -1,6 +1,6 @@
 # Converge public deployment
 
-The production site is https://converge-harness.vercel.app. Open /workspace from the landing page. The production deployment is manual and independent of GitHub. This repository starts with the current source and deployment files.
+The production site is https://converge-harness.vercel.app. Open /workspace from the landing page. Vercel builds pushes to `main` in [abhinavvgoell/converge](https://github.com/abhinavvgoell/converge) using `deploy/vercel` as the project root. A successful production build updates the live domain. This repository starts with the current source and deployment files.
 
 ## Isolation and lifetime
 
@@ -10,6 +10,6 @@ The sandbox session has a 30-minute timeout. Resume can interrupt a build and re
 
 ## Deployment and evidence
 
-The deployment source is in deploy/vercel. From there run npm ci and npx vercel deploy --prod --yes only for an authorized release. Keep the project binding and the base snapshot referenced in api/cloud.mjs. The sandbox snapshot contains a separate copy of the backend with an independent string-based JSON parser in place of the restricted regex. Changes to backend code need a rebuilt and tested snapshot. The staging script in deploy/package_backend.py assembles the backend input. Local source changes do not propagate automatically.
+Edit the hosted UI in `deploy/vercel/public` and the gateway in `deploy/vercel/api/cloud.mjs`. The Python backend and Docker images are stored separately in a Vercel Sandbox snapshot. For backend changes, package the committed files with `python deploy/package_backend.py`, rebuild and test the snapshot, and update its ID in the gateway before merging to `main`. A Git deployment alone does not refresh this snapshot.
 
 The startup script configures cgroup v2 before starting Docker. It checks a memory-, CPU- and process-limited container before starting FastAPI. Preserve these checks. The local fixture verification command is .venv/Scripts/python.exe -m scripts.demo --template todo. The cloud test in deploy/verify_cloud.py creates two browser sessions and verifies project isolation, a fixture Todo build and ZIP retrieval. The browser test in deploy/smoke.cjs requires Chrome and playwright-core installed in deploy. Both consume sandbox quota. Production tests passed, including 404 for a different workspace's project, a 4009-byte ZIP, 401 without a workspace cookie and a connected Chrome command center. Hosted inference, long-term restore and load testing remain unverified.
